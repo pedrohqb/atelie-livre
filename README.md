@@ -76,18 +76,27 @@ que você já possui.
   de adesivos/palavras do clique em Mover-modificar.
 - Ao abrir, o Ateliê Livre pergunta qual programa usar (ou `--program
   artist|writer`, ou `program = "artist"|"writer"|"ask"` no config).
-- Subprojeto 3a (Creative Writer, primeira versão): `atelie-livre --program
-  writer` (ou `program = "writer"` no config) abre a tela de título do
-  Creative Writer e vai direto ao Escritório: a página branca com a barra de
-  ferramentas e a faixa de opções do original. Digite; Enter faz um novo
-  parágrafo; as setas, Home, End, PageUp e PageDown (e as setas de "Pág."
-  na barra de baixo) movem o cursor e as páginas; a faixa do Texto abre as
-  listas de tamanho (de Gigante a Minúsculo), cor (as 38 da pintura),
-  estilo (negrito, inclinado, sublinhado) e alinhamento. Os adesivos de
-  clip-art entram no texto na posição do cursor, como um caractere grande.
-  O ovo desfaz e refaz uma ação; a explosão da tesoura apaga tudo. Só há um
-  tipo de letra (a "Pablo Graphos"); sons, inseto, mão, livro, página,
-  imprimir e o prédio do Creative Writer ainda não existem.
+- Subprojeto 3 (Creative Writer): `atelie-livre --program writer` (ou
+  `program = "writer"` no config) abre o título e a Entrada do Writer, com
+  os mesmos cadastros do Fine Artist. De Imaginópolis, a rua leva ao prédio
+  do Writer: o saguão, com o mapa e o elevador; o **Escritório** (andar 2),
+  com o quadro do último documento e a prancheta do documento novo; a
+  **Oficina de Projetos** (andar 3), onde o alce, o burro e o rinoceronte
+  abrem o Jornal, o Cartão e a Faixa com o assistente do Max; a **Oficina
+  de Idéias** (andar 4), com a Máquina de Idéias, o Quadro de Figuras, o
+  Caderno de Idéias e o cavalete de lápis de cera; o sótão; e a
+  **Biblioteca**, a galeria do Writer, com as quatro molduras, a impressora
+  e a lixeira. A pasta (maleta ou Ctrl+O) mostra os documentos por área.
+- Área de escrita do Writer: a página com a barra de ferramentas e as
+  faixas do original. A **Palavra** muda tamanho, cor, estilo, alinhamento
+  e tipo de letra, põe efeitos animados e, pela FORMA, palavras com forma;
+  os **Transformadores** e os **Re-movedores** mexem nos objetos; os
+  **adesivos** e os **sons** se colam ao texto e às palavras; a **abelha**
+  corrige a ortografia pelo dicionário Hunspell e tem Pular para, Corrigir,
+  Trocar e Embaralhar; o **Visor de páginas** e a **Preparação da página**
+  (com os fundos) cuidam das folhas; e a máquina do McZee imprime. As cinco
+  TrueType que o Writer usava são substituídas por fontes livres (ver
+  Licença). Detalhes, tela a tela, em [`docs/telas/`](docs/telas/).
 
 - Subprojeto 2f (Entrada): depois da abertura, o McZee pede para dizer
   quem é você — a lista de usuários no quadro-negro com "Sou eu" e
@@ -113,7 +122,7 @@ máquina que compila precisa do `cmake` e dos cabeçalhos de vídeo e áudio.
 
 - CachyOS / Arch:
   `sudo pacman -S --needed base-devel cmake libx11 libxext libxrandr libxcursor libxi libxss libxtst libxkbcommon wayland wayland-protocols libdecor alsa-lib libpulse pipewire`
-- Fedora (no Bluefin, dentro de um distrobox/toolbox Fedora):
+- Fedora (nas variantes atômicas, como o Silverblue, dentro de um toolbox):
   `sudo dnf install gcc cmake libX11-devel libXext-devel libXrandr-devel libXcursor-devel libXi-devel libXScrnSaver-devel libXtst-devel libxkbcommon-devel wayland-devel wayland-protocols-devel libdecor-devel alsa-lib-devel pulseaudio-libs-devel pipewire-devel`
 - Debian / Ubuntu:
   `sudo apt install build-essential cmake libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libasound2-dev libpulse-dev libpipewire-0.3-dev`
@@ -128,8 +137,8 @@ binário fica em `target/release/atelie-livre` e roda sem a SDL3 instalada.
 Teclas: **Alt+Enter** alterna tela cheia/janela; **Ctrl+Q** sai (Esc não
 fecha o programa, de propósito); **F12** abre o navegador de recursos se
 `dev = true`. Opções: `--window`, `--scale integer|fit`, `--browser`,
-`--program artist|writer`, `--user APELIDO` (pula a Entrada do Fine
-Artist).
+`--program artist|writer`, `--user APELIDO` (pula a Entrada e vai direto
+à Imaginópolis, nos dois programas).
 
 No navegador: ↑/↓ trocam a fonte, ←/→ (PageUp/PageDown, Home/End) percorrem
 os itens, Enter toca um som, Esc volta. Sobre uma imagem, a faixa mostra a
@@ -141,17 +150,19 @@ fechando a janela) em `~/.local/share/atelie-livre/desenhos/` (ou
 `$XDG_DATA_HOME/atelie-livre/desenhos/`): `ultimo.png`, que é reaberto na
 próxima vez, e uma cópia com data e hora de cada desenho modificado.
 
-Os textos do Creative Writer são guardados ao sair (porta "Saída", Ctrl+Q
-ou fechando a janela) em `~/.local/share/atelie-livre/textos/` (ou
-`$XDG_DATA_HOME/atelie-livre/textos/`): `ultimo.txt`, reaberto na próxima
-vez, e uma cópia `texto-AAAAMMDD-HHMMSS.txt` de cada texto modificado. É
-texto puro: parágrafos separados por uma linha vazia e adesivos como
-`[adesivo:ROLO:N]`; os estilos ainda não são guardados.
+Os documentos do Creative Writer são guardados como no original: arquivos
+`.MAX` na pasta do usuário, `~/.local/share/atelie-livre/usuarios/<apelido>/`
+(ou `$XDG_DATA_HOME/atelie-livre/usuarios/<apelido>/`), com o nome tirado do
+título, em até 8 letras (`O Gato` vira `O_GATO.MAX`). Um documento sem título
+guardado ao sair vai para `KIDSnnnn.MAX`. "Salvar como texto" grava também o
+texto puro, um parágrafo por linha. Ali ficam ainda as preferências do
+Writer e as anotações da Oficina de Idéias.
 
 **Tudo o que o programa grava** fica em dois lugares, fáceis de apagar
 depois de um teste: `~/.local/share/atelie-livre/` (ou
-`$XDG_DATA_HOME/atelie-livre/`: desenhos, textos, usuários) e
-`~/.config/atelie-livre/` (configuração). `rm -rf` nos dois limpa tudo.
+`$XDG_DATA_HOME/atelie-livre/`: desenhos e usuários, com os documentos do
+Writer) e `~/.config/atelie-livre/` (configuração). `rm -rf` nos dois limpa
+tudo.
 
 ### AppImage para teste local
 
@@ -173,7 +184,7 @@ fullscreen = true
 volume = 80            # 0 a 100
 dev = false            # true habilita o F12
 program = "artist"     # ou "writer" (Creative Writer)
-usuario = "ana"        # opcional: pula a Entrada do Fine Artist
+usuario = "ana"        # opcional: pula a Entrada
 click_sound = { program = "artist", id = 0x209 }   # opcional
 ```
 
